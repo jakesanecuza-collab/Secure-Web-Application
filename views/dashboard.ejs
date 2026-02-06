@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1>User Dashboard</h1>
+  <p>Welcome, <strong><%= currentUser.name %></strong>!</p>
+
+  <div class="grid">
+    <div class="grid-item">
+      <h2>Your Account</h2>
+      <ul class="detail-list">
+        <li><span>Email</span><span><%= currentUser.email %></span></li>
+        <li><span>Role</span><span><%= currentUser.role %></span></li>
+      </ul>
+    </div>
+
+    <div class="grid-item">
+      <h2>Protected Area</h2>
+      <p>
+        This page is a <strong>protected route</strong>.
+        You can only access it after:
+      </p>
+      <ol>
+        <li>Successful email + password login</li>
+        <li>Successful OTP / 2FA verification</li>
+      </ol>
+      <p>
+        Try accessing <code>/dashboard</code> or <code>/admin</code> directly in the browser when
+        you are logged out to see the protection in action.
+      </p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

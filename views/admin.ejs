@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1>Admin Panel</h1>
+  <p>
+    Only users with the <strong>admin</strong> role can access this page.
+    This demonstrates <strong>role-based access control (RBAC)</strong>.
+  </p>
+
+  <div class="admin-info">
+    <h2>What you can demo here</h2>
+    <ul>
+      <li>Show that normal users are redirected with HTTP 403 when visiting <code>/admin</code>.</li>
+      <li>Explain where in the code the <code>ensureRole('admin')</code> middleware is used.</li>
+      <li>Explain how the user role is stored in the database and session.</li>
+    </ul>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

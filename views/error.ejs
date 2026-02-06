@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+
+<section class="card">
+  <h1>Error</h1>
+  <p class="alert alert-danger"><%= error %></p>
+  <% if (errorDetails) { %>
+    <pre style="background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 0.5rem; overflow-x: auto;"><%= errorDetails %></pre>
+  <% } %>
+  <a href="/login" class="btn-primary">Go to Login</a>
+</section>
+
+<%- include('partials/footer') %>

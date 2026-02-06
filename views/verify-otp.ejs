@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+<section class="card auth-card">
+  <h1>Verify OTP</h1>
+  <p class="subtitle">
+    Step 2: Enter the 6-digit OTP code that was sent to you.
+    <br />
+    (For demo purposes, check the server console for the OTP.)
+  </p>
+
+  <form action="/verify-otp" method="POST" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <div class="form-group">
+      <label for="otp">One-Time Password (OTP)</label>
+      <input
+        type="text"
+        id="otp"
+        name="otp"
+        required
+        maxlength="6"
+        pattern="\\d{6}"
+        placeholder="123456"
+        inputmode="numeric"
+      />
+    </div>
+
+    <button type="submit" class="btn-primary">Verify &amp; Login</button>
+  </form>
+
+  <p class="text-muted">
+    OTP codes expire after a few minutes. If your code expired,
+    <a href="/login">start again</a>.
+  </p>
+</section>
+
+<%- include('partials/footer') %>
